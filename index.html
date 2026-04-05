@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
+  <title>دعوة زفاف | Khalid & Mai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@200;300;400;500&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ivory:      #ffffff;
+  --ivory-deep: #f7f3ee;
+  --cream:      #ede5d8;
+  --gold:       #8B6B4A;
+  --gold-light: #a07d5a;
+  --gold-line:  #c4a882;
+  --ink:        #3d2b1a;
+  --ink-soft:   #5c3f28;
+  --ink-muted:  #7a5c3e;
+  --ink-faint:  #b09070;
+  --shadow:     rgba(61,43,26,0.08);
+}
+
+    html { background: var(--ivory); scroll-behavior: smooth; }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      background: var(--ivory);
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── PETALS ─────────────────────────────────────── */
+    .petal {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      animation: petalFall linear infinite;
+    }
+    @keyframes petalFall {
+      0%   { transform: translateY(-40px) rotate(0deg) translateX(0); opacity: 0; }
+      10%  { opacity: 0.65; }
+      50%  { transform: translateY(50vh) rotate(180deg) translateX(18px); }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(110vh) rotate(400deg) translateX(-10px); opacity: 0; }
+    }
+
+    /* ══════════════════════════════════════
+       ENVELOPE SCREEN
+    ══════════════════════════════════════ */
+    #envelope-screen {
+      position: fixed; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: var(--ivory);
+      z-index: 200;
+      padding: 30px 20px;
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    #envelope-screen.exit {
+      opacity: 0; transform: scale(1.05);
+      pointer-events: none;
+    }
+
+    .env-pre-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px; letter-spacing: 5px;
+      text-transform: uppercase; color: var(--ink-muted);
+      margin-bottom: 52px;
+      animation: fadeUp 1s ease 0.3s both;
+    }
+
+    /* ── THE ENVELOPE ── */
+    .envelope {
+      position: relative;
+      width: min(520px, 88vw);
+      height: min(360px, 61vw);
+      cursor: pointer;
+      perspective: 1400px;
+      animation: fadeUp 1s ease 0.5s both;
+      transition: filter 0.4s ease;
+      filter: drop-shadow(0 24px 64px rgba(26,18,8,0.13));
+    }
+    .envelope:hover {
+      filter: drop-shadow(0 36px 90px rgba(26,18,8,0.22));
+    }
+
+.env-body {
+  position: absolute; inset: 0;
+  background: #ede8df;
+  border-radius: 6px;
+  border: 1px solid #d4c9b4;
+}
+
+    .env-svg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+
+    /* FLAP */
+    .env-flap-wrap {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      transform-style: preserve-3d;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 1s cubic-bezier(0.22,1,0.36,1);
+      z-index: 10;
+    }
+    .envelope:hover .env-flap-wrap {
+      transform: rotateX(-178deg);
+    }
+    .env-flap-svg {
+      width: 100%; height: 100%;
+      position: absolute; top: 0; left: 0;
+    }
+
+    /* WAX SEAL */
+    .wax-seal-wrap {
+      position: absolute; left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 20;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .envelope:hover .wax-seal-wrap {
+      opacity: 0; transform: translate(-50%, -50%) scale(0.65);
+    }
+    .wax-seal-svg {
+      width: 100px; height: 100px;
+      filter: drop-shadow(0 6px 20px rgba(139,80,0,0.28));
+    }
+
+    /* CARD PEEK */
+    .env-card-peek {
+      position: absolute; left: 11%; width: 78%;
+      bottom: 0; height: 55%;
+      background: linear-gradient(180deg, var(--ivory) 0%, var(--ivory-deep) 100%);
+      border: 1px solid var(--cream);
+      border-radius: 4px 4px 0 0;
+      z-index: 5;
+      transform: translateY(100%);
+      transition: transform 0.85s cubic-bezier(0.22,1,0.36,1) 0.25s;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 6px;
+    }
+    .envelope:hover .env-card-peek { transform: translateY(28%); }
+    .peek-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(22px, 5vw, 34px);
+      color: var(--gold);
+    }
+    .peek-line {
+      width: 70px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+    }
+    .peek-date {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8px; letter-spacing: 3px;
+      color: var(--ink-muted); text-transform: uppercase;
+    }
+
+    .env-click-label {
+      margin-top: 38px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px; letter-spacing: 5px;
+      text-transform: uppercase; color: var(--ink-faint);
+      animation: fadeUp 1s ease 0.8s both, pulse 2.5s ease-in-out 2s infinite;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.45; }
+      50%       { opacity: 1; }
+    }
+
+    /* ══════════════════════════════════════
+       INVITATION PAGE
+    ══════════════════════════════════════ */
+    #invite-page {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      padding: 0 20px 80px;
+      display: flex; flex-direction: column; align-items: center;
+      opacity: 0; transition: opacity 0.8s ease;
+    }
+    #invite-page.visible { opacity: 1; }
+
+    /* ── HERO BAND ── */
+    .hero-band {
+      width: 100%; max-width: 680px;
+      padding: 72px 20px 50px;
+      text-align: center;
+      border-bottom: 1px solid var(--cream);
+      position: relative;
+    }
+    .hero-band::after {
+      content: '';
+      position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%);
+      width: 60px; height: 1px;
+      background: var(--gold-line);
+    }
+    .bismillah-hero {
+      font-family: 'Scheherazade New', serif;
+      font-size: clamp(18px, 3vw, 26px);
+      color: var(--gold); line-height: 2;
+      margin-top: 12px;
+    }
+
+    /* ── MAIN CARD ── */
+    .invite-card {
+      width: 100%; max-width: 620px;
+      background: #fff;
+      box-shadow: 0 4px 80px var(--shadow), 0 0 0 1px var(--cream);
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+      margin-top: 0;
+    }
+.card-strip {
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, transparent, #c4a882 30%, #d4b892 50%, #c4a882 70%, transparent);
+}
+    .card-inner {
+      padding: 60px 60px 72px;
+      text-align: center; position: relative;
+    }
+
+    /* corner ornaments */
+    .c-orn { position: absolute; width: 64px; height: 64px; pointer-events: none; }
+    .c-orn.tl { top: 10px; left: 10px; }
+    .c-orn.tr { top: 10px; right: 10px; transform: scaleX(-1); }
+    .c-orn.bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+    .c-orn.br { bottom: 10px; right: 10px; transform: scale(-1); }
+
+    /* ── TEXT STYLES ── */
+    .tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px; letter-spacing: 5px;
+      text-transform: uppercase; color: var(--ink-faint);
+      display: block;
+    }
+    .rule {
+      width: 160px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+      margin: 18px auto;
+    }
+    .rule.wide { width: 100%; }
+    .diamond-row {
+      font-size: 9px; letter-spacing: 8px;
+      color: var(--ink-faint); display: block; margin: 8px 0;
+    }
+    .family-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(14px, 2.2vw, 17px);
+      font-style: italic; color: var(--ink-muted); line-height: 2.1;
+    }
+    .groom-name, .bride-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(60px, 12vw, 84px);
+      color: var(--gold); line-height: 1.05; display: block;
+    }
+    .name-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px; letter-spacing: 3px;
+      color: var(--ink-faint); text-transform: uppercase;
+      display: block; margin-top: 2px;
+    }
+    .amp {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(36px, 6vw, 48px);
+      color: var(--ink-faint); display: block; margin: -6px 0;
+    }
+    .date-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(64px, 13vw, 92px);
+      font-weight: 300; color: var(--ink);
+      line-height: 1; letter-spacing: -3px;
+    }
+    .date-detail {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px; letter-spacing: 5px;
+      color: var(--ink-muted); text-transform: uppercase; margin-top: 6px;
+    }
+    .venue-name-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 3.5vw, 28px);
+      font-style: italic; color: var(--ink); letter-spacing: 0.5px;
+    }
+    .venue-addr {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px; letter-spacing: 3px;
+      color: var(--ink-muted); text-transform: uppercase;
+      line-height: 2.2; margin-top: 8px;
+    }
+    .venue-time {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px; letter-spacing: 4px;
+      color: var(--gold); text-transform: uppercase;
+      margin-top: 10px; display: block;
+    }
+
+    /* MAP BUTTON */
+    .map-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 18px;
+      border: 1px solid var(--cream);
+      background: var(--ivory); color: var(--ink-muted);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+      padding: 11px 26px; cursor: pointer;
+      text-decoration: none; border-radius: 2px;
+      transition: border-color 0.3s, color 0.3s, background 0.3s;
+    }
+    .map-btn:hover { border-color: var(--gold-line); color: var(--gold); background: var(--ivory-deep); }
+    .map-btn svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; }
+
+    /* ── COUNTDOWN ── */
+    .cd-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px; letter-spacing: 5px;
+      text-transform: uppercase; color: var(--ink-faint);
+      margin-bottom: 24px; display: block;
+    }
+    .cd-grid {
+      display: flex; justify-content: center;
+      align-items: flex-start; gap: 10px; flex-wrap: wrap;
+    }
+    .cd-unit { display: flex; flex-direction: column; align-items: center; min-width: 72px; }
+    .cd-box {
+      background: var(--ivory); border: 1px solid var(--cream);
+      border-radius: 2px; padding: 14px 8px 10px; width: 72px;
+      position: relative; overflow: hidden;
+    }
+    .cd-box::after {
+      content: ''; position: absolute; top: 50%; left: 0; right: 0;
+      height: 1px; background: var(--cream);
+    }
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 7vw, 50px); font-weight: 300;
+      color: var(--ink); line-height: 1; display: block; text-align: center;
+      transition: opacity 0.15s ease;
+    }
+    .cd-unit-lbl {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8px; letter-spacing: 3px;
+      color: var(--ink-faint); text-transform: uppercase; margin-top: 8px;
+    }
+    .cd-sep {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px; font-weight: 300; color: var(--cream);
+      line-height: 1; align-self: flex-start; margin-top: 14px;
+    }
+
+    /* ── RSVP ── */
+    .rsvp-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(14px, 2vw, 17px);
+      font-style: italic; color: var(--ink-muted); line-height: 2.1;
+      margin-bottom: 26px;
+    }
+    .rsvp-btn {
+      display: inline-block;
+      border: 1px solid var(--ink); background: var(--ink); color: var(--ivory);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px; font-weight: 400; letter-spacing: 5px; text-transform: uppercase;
+      padding: 15px 50px; cursor: pointer; text-decoration: none; border-radius: 2px;
+      transition: background 0.4s, color 0.4s, border-color 0.4s;
+    }
+    .rsvp-btn:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+    /* ── SECTION / REVEAL ── */
+    .section { margin: 26px 0; }
+    .reveal {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 560px) {
+      .card-inner { padding: 44px 24px 56px; }
+      .c-orn { width: 46px; height: 46px; }
+      .cd-unit { min-width: 58px; }
+      .cd-box { width: 58px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- falling petals -->
+<div id="petals-container"></div>
+
+<!-- ══════════════════════════════════════════
+     ENVELOPE SCREEN
+══════════════════════════════════════════ -->
+<div id="envelope-screen">
+
+  <p class="env-pre-label">✦ &nbsp; You have a special invitation   &nbsp; ✦</p>
+
+  <div class="envelope" id="envelopeEl" onclick="openInvite()">
+
+    <!-- Envelope body -->
+    <div class="env-body">
+      <svg class="env-svg" viewBox="0 0 520 360" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- side folds -->
+<polygon points="0,360 260,200 0,85"    fill="#f0ebe2"/>
+<polygon points="520,360 260,200 520,85" fill="#ece6dc"/>
+        <!-- bottom V -->
+<polygon points="0,360 260,200 520,360"  fill="#e6dfd4"/>
+        <!-- fold lines -->
+<line x1="0"   y1="85"  x2="260" y2="200" stroke="#d4c8b4" stroke-width="0.8"/>
+<line x1="520" y1="85"  x2="260" y2="200" stroke="#d4c8b4" stroke-width="0.8"/>
+<line x1="0"   y1="360" x2="260" y2="200" stroke="#d4c8b4" stroke-width="0.8"/>
+<line x1="520" y1="360" x2="260" y2="200" stroke="#d4c8b4" stroke-width="0.8"/>
+        <!-- inner border -->
+<rect x="12" y="12" width="496" height="336" rx="2" fill="none" stroke="#ddd4c0" stroke-width="0.6"/>
+        <!-- subtle pattern dots -->
+        <circle cx="130" cy="180" r="1.5" fill="#e8dfc8"/>
+        <circle cx="390" cy="180" r="1.5" fill="#e8dfc8"/>
+        <circle cx="260" cy="330" r="1.5" fill="#ddd4b8"/>
+      </svg>
+    </div>
+
+    <!-- Flap -->
+    <div class="env-flap-wrap">
+      <svg class="env-flap-svg" viewBox="0 0 520 360" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<polygon points="0,0 520,0 260,200" fill="#f5f1eb" stroke="#ddd4c0" stroke-width="0.8"/>
+<line x1="30"  y1="6" x2="260" y2="186" stroke="#ddd4c0" stroke-width="0.6"/>
+<line x1="490" y1="6" x2="260" y2="186" stroke="#ddd4c0" stroke-width="0.6"/>
+      </svg>
+    </div>
+
+    <!-- Card peek -->
+    <div class="env-card-peek">
+      <div class="peek-line"></div>
+      <span class="peek-names">Khaled &amp; Mai</span>
+      <div class="peek-line"></div>
+      <span class="peek-date">24 · April · 2026</span>
+    </div>
+
+    <!-- Wax seal -->
+    <div class="wax-seal-wrap">
+      <svg class="wax-seal-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <!-- star rays -->
+<path d="M50 6 L54 30 L74 16 L62 38 L86 40 L64 52 L78 72 L54 62 L50 86 L46 62 L22 72 L36 52 L14 40 L38 38 L26 16 L46 30 Z"
+      fill="#c4a882" opacity="0.20"/>
+        <!-- main wax circle -->
+<circle cx="50" cy="50" r="40" fill="#7a5c3e"/>
+        <!-- texture circles -->
+<circle cx="50" cy="50" r="38" fill="none" stroke="#8d6e52" stroke-width="1.5" stroke-dasharray="1 3"/>
+        <!-- outer gold ring -->
+<circle cx="50" cy="50" r="36" fill="none" stroke="#c4a882" stroke-width="0.9"/>
+        <!-- inner gold ring -->
+<circle cx="50" cy="50" r="30" fill="none" stroke="#c4a882" stroke-width="0.5" stroke-dasharray="2 2.5"/>
+        <!-- monogram -->
+        <text x="50" y="47" text-anchor="middle"
+      font-family="Cormorant Garamond, serif"
+      font-size="14" fill="#f5edd8" font-style="italic" font-weight="300">K &amp; M</text>
+
+<text x="50" y="62" text-anchor="middle"
+      font-family="Montserrat, sans-serif"
+      font-size="6" fill="#c4a882" letter-spacing="2.5">2026</text>
+        <!-- tiny decorative dots -->
+<circle cx="50" cy="24" r="1.5" fill="#c4a882" opacity="0.7"/>
+<circle cx="50" cy="76" r="1.5" fill="#c4a882" opacity="0.7"/>
+<circle cx="24" cy="50" r="1.5" fill="#c4a882" opacity="0.7"/>
+<circle cx="76" cy="50" r="1.5" fill="#c4a882" opacity="0.7"/>
+      </svg>
+    </div>
+
+  </div>
+
+  <p class="env-click-label">  Tap to open </p>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     INVITATION PAGE
+══════════════════════════════════════════ -->
+<div id="invite-page">
+
+  <!-- hero -->
+  <div class="hero-band reveal" data-delay="0">
+    <div class="bismillah-hero">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+  </div>
+
+  <!-- main card -->
+  <div class="invite-card">
+    <div class="card-strip"></div>
+
+    <div class="card-inner">
+
+      <!-- corner ornaments -->
+      <svg class="c-orn tl" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 60 L4 4 L60 4" stroke="#e8dfc8" stroke-width="0.8"/>
+        <path d="M4 34 Q20 20 34 4" stroke="#C9A84C" stroke-width="0.6"/>
+        <circle cx="4" cy="4" r="3" fill="#C9A84C"/>
+        <circle cx="34" cy="4" r="1.5" fill="#e8dfc8"/>
+        <circle cx="4" cy="34" r="1.5" fill="#e8dfc8"/>
+        <circle cx="60" cy="4" r="1.5" fill="#e8dfc8"/>
+        <circle cx="4" cy="60" r="1.5" fill="#e8dfc8"/>
+      </svg>
+      <svg class="c-orn tr" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 60 L4 4 L60 4" stroke="#e8dfc8" stroke-width="0.8"/>
+        <path d="M4 34 Q20 20 34 4" stroke="#C9A84C" stroke-width="0.6"/>
+        <circle cx="4" cy="4" r="3" fill="#C9A84C"/>
+        <circle cx="34" cy="4" r="1.5" fill="#e8dfc8"/>
+        <circle cx="4" cy="34" r="1.5" fill="#e8dfc8"/>
+      </svg>
+      <svg class="c-orn bl" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 60 L4 4 L60 4" stroke="#e8dfc8" stroke-width="0.8"/>
+        <path d="M4 34 Q20 20 34 4" stroke="#C9A84C" stroke-width="0.6"/>
+        <circle cx="4" cy="4" r="3" fill="#C9A84C"/>
+      </svg>
+      <svg class="c-orn br" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 60 L4 4 L60 4" stroke="#e8dfc8" stroke-width="0.8"/>
+        <path d="M4 34 Q20 20 34 4" stroke="#C9A84C" stroke-width="0.6"/>
+        <circle cx="4" cy="4" r="3" fill="#C9A84C"/>
+      </svg>
+
+      <!-- sub label -->
+      <div class="section reveal" data-delay="100">
+        <span class="tag">Wedding Invitation</span>
+        <div class="rule" style="margin-top:14px;"></div>
+      </div>
+
+      <!-- family -->
+      <div class="section reveal" data-delay="200">
+        <p class="family-text">
+         We Invite to the Wedding cermony of<br/>
+        </p>
+      </div>
+
+      <span class="diamond-row reveal" data-delay="280">◆ &nbsp; ◇ &nbsp; ◆</span>
+
+      <!-- names -->
+      <div class="section reveal" data-delay="360">
+        <span class="groom-name">Khaled</span>
+        <span class="amp">&amp;</span>
+        <span class="bride-name">Mai</span>
+      </div>
+
+      <div class="rule reveal" data-delay="440"></div>
+
+      <!-- date -->
+      <div class="section reveal" data-delay="520">
+        <div class="date-num">24</div>
+        <div class="date-detail">April &nbsp;·&nbsp; 2026 &nbsp; </div>
+      </div>
+
+      <span class="diamond-row reveal" data-delay="580">◆ &nbsp; ◇ &nbsp; ◆</span>
+
+      <!-- venue + map -->
+      <div class="section reveal" data-delay="660">
+              <span class="venue-time"> &nbsp; Friday At 5:00 PM 🕔</span>
+
+        <div class="venue-name-text">Gardenia House Weeding Halls</div>
+        <span class="venue-name"> &nbsp; LA VIOLA HALL</span>
+
+               <div class="venue-addr">
+          امتداد شارع الثوره بعد كوبري الجيش مباشرة الماظة  ،  القاهرة<br/>
+        </div>
+        <div>
+          <a class="map-btn"
+             href="https://maps.app.goo.gl/9YYQD64uHhtaP1Qp9?g_st=aw"
+             target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/>
+            </svg>
+             Map          </a>
+        </div>
+      </div>
+
+      <div class="rule wide reveal" data-delay="740"></div>
+
+      <!-- countdown -->
+      <div class="section reveal" data-delay="820">
+        <span class="cd-label">⧖ &nbsp; Countdown to the Wedding  </span>
+        <div class="cd-grid">
+          <div class="cd-unit">
+            <div class="cd-box"><span class="cd-num" id="cd-days">18</span></div>
+            <span class="cd-unit-lbl">Day</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <div class="cd-box"><span class="cd-num" id="cd-hours">20</span></div>
+            <span class="cd-unit-lbl">Hour</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <div class="cd-box"><span class="cd-num" id="cd-mins">11</span></div>
+            <span class="cd-unit-lbl">Minute</span>
+          </div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit">
+            <div class="cd-box"><span class="cd-num" id="cd-secs">00</span></div>
+            <span class="cd-unit-lbl">Second</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rule wide reveal" data-delay="900"></div>
+
+      <!-- rsvp -->
+      <div class="section reveal" data-delay="980">
+        <p class="rsvp-note">
+          Your Presence Means a Lot to Us    <br/>
+        </p>
+      </div>
+
+      <span class="diamond-row reveal" data-delay="1040" style="margin-top:30px;">◆ &nbsp; ◇ &nbsp; ◆</span>
+
+
+    </div><!-- /card-inner -->
+    <div class="card-strip"></div>
+  </div><!-- /invite-card -->
+
+</div><!-- /invite-page -->
+
+
+<script>
+/* ── Petals ──────────────────────────────── */
+const petalColors = ['#f5c6cb','#fde8c8','#e8d5f0','#ddd4b8','#f9e4d4'];
+const petalsCont  = document.getElementById('petals-container');
+for (let i = 0; i < 26; i++) {
+  const el   = document.createElement('div');
+  el.className = 'petal';
+  const size = 4 + Math.random() * 7;
+  el.style.cssText = `
+    width:${size}px; height:${size*1.5}px;
+    background:${petalColors[Math.floor(Math.random()*petalColors.length)]};
+    border-radius: 50% 0 50% 0;
+    left:${Math.random()*100}%;
+    animation-duration:${9+Math.random()*14}s;
+    animation-delay:${Math.random()*12}s;
+  `;
+  petalsCont.appendChild(el);
+}
+
+/* ── Countdown ───────────────────────────── */
+const weddingDate = new Date('2026-04-24T00:00:00');
+
+function pad(n) { return String(n).padStart(2,'0'); }
+
+function tick() {
+  const diff = weddingDate - new Date();
+  if (diff <= 0) {
+    ['cd-days','cd-hours','cd-mins','cd-secs']
+      .forEach(id => document.getElementById(id).textContent = '00');
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000)  / 60000);
+  const s = Math.floor((diff % 60000)    / 1000);
+
+  document.getElementById('cd-days').textContent  = pad(d);
+  document.getElementById('cd-hours').textContent = pad(h);
+  document.getElementById('cd-mins').textContent  = pad(m);
+
+  const secEl = document.getElementById('cd-secs');
+  secEl.style.opacity = '0';
+  setTimeout(() => { secEl.textContent = pad(s); secEl.style.opacity = '1'; }, 140);
+}
+tick();
+setInterval(tick, 1000);
+
+/* ── Open invitation ─────────────────────── */
+function openInvite() {
+  const envScreen  = document.getElementById('envelope-screen');
+  const invitePage = document.getElementById('invite-page');
+  envScreen.classList.add('exit');
+  setTimeout(() => {
+    envScreen.style.display = 'none';
+    invitePage.classList.add('visible');
+    window.scrollTo({ top: 0 });
+    // staggered reveal
+    document.querySelectorAll('#invite-page .reveal').forEach(el => {
+      const delay = parseInt(el.dataset.delay || 0);
+      setTimeout(() => el.classList.add('in'), delay);
+    });
+  }, 900);
+}
+</script>
+</body>
+</html>
